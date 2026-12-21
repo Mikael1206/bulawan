@@ -1,0 +1,45 @@
+# Bulawan configuration — gesture -> system action mapping.
+# Everything here overrides the built-in defaults in bulawan/config.py.
+
+camera_index: 0
+num_hands: 1
+
+# A gesture must be held this long before it triggers (ms).
+hold_ms: 300
+# Minimum gap between two triggered actions (ms).
+cooldown_ms: 600
+
+pointer:
+  enabled: true
+  # One-Euro filter tuning: higher min_cutoff = snappier, higher beta = less lag on fast moves.
+  min_cutoff: 1.0
+  beta: 0.007
+
+scroll:
+  # Higher = faster scrolling.
+  speed: 40
+
+volume:
+  # Full vertical hand travel changes volume by this many percentage points.
+  step_pct: 100
+
+# Optional custom actions: refer to them by key name from any gesture below,
+# and Bulawan will run the given command.
+apps: {}
+#  music: "rhythmbox"
+#  terminal: "x-terminal-emulator"
+
+gestures:
+  # --- continuous modes (active while the pose is held) -------------------
+  point:      { mode: pointer }   # index finger up: index tip moves the mouse; pinch = click/drag
+  fist:       { mode: scroll }    # fist: move hand up/down to scroll
+  open_palm:  { mode: volume }    # open hand: move hand up/down to change volume
+
+  # --- discrete actions (fire once after hold_ms) --------------------------
+  pinch:        { action: mouse_click }   # reserved; click happens inside pointer mode
+  victory:      { action: window_next }
+  thumb_up:     { action: media_play_pause }
+  thumb_down:   { action: media_next }
+  l_shape_left: { action: window_snap_left }
+  l_shape_right: { action: window_snap_right }
+  three:        { action: screenshot }
