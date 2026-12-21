@@ -83,12 +83,13 @@ class HandTracker:
 
             hands: list[Hand] = []
             if result.hand_landmarks:
-                for lm, handed in zip(
+                for lm, handed_list in zip(
                     result.hand_landmarks, result.handedness or []
                 ):
                     pts = [(1.0 - p.x, p.y, p.z) for p in lm]  # mirror x
-                    label = handed.categories[0].category_name if handed else "?"
-                    score = handed.categories[0].score if handed else 0.0
+                    cat = handed_list[0] if handed_list else None
+                    label = cat.category_name if cat else "?"
+                    score = cat.score if cat else 0.0
                     hands.append(Hand(landmarks=pts, handedness=label, score=score))
             yield t, frame, hands
 

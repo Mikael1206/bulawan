@@ -44,6 +44,7 @@ class Bulawan:
 
         self._current: Optional[str] = None   # gesture name being held
         self._hold_start: Optional[float] = None
+        self._last_real: Optional[float] = None  # last frame with a real pose
         self._fired: bool = False
         self._cooldown_until: float = 0.0
 
@@ -85,13 +86,16 @@ class Bulawan:
                 self._current = name
                 self._hold_start = t
                 self._fired = False
-        elif getattr(self, "_last_real", t) is None or t - self._last_real > GAP_TOLERANCE:
+        elif self._last_real is None or t - self._last_real > GAP_TOLERANCE:
             self._current = None
             self._hold_start = None
             self._fired = False
             return
         else:
             name = self._current  # brief tracking gap: keep holding state
+            if gesture is None:
+                # Hold survives the gap, but only fire on real hand frames.
+                return
 
         if name is None or self._hold_start is None:
             return
